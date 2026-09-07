@@ -1,5 +1,15 @@
 # eufy-timewarp: isolated network for a eufyMake E1 UV printer
 
+> ## ⚠️ This project is no longer needed
+>
+> eufyMake has released a firmware update that lets the E1 use expired ink
+> cartridges. The lockout this project works around is gone in the official
+> firmware, so there is no reason to run this anymore. Update your printer
+> instead.
+>
+> The repository stays online as documentation of how the check worked and how
+> it was bypassed.
+
 A small access point you set up on a Raspberry Pi, or any Debian-ish Linux with
 a WiFi card. It lets you keep using ink cartridges the printer would otherwise
 reject as "expired", by controlling the one thing that check depends on: the
@@ -8,9 +18,9 @@ printer's clock.
 > For your own device, on your own network. All this does is change what time the
 > printer is told, and keep it off the vendor cloud.
 
-**Status:** working proof-of-concept, not an actively maintained project. It runs
-on my setup; it's shared so others can build on it. Issues and pull requests are
-welcome, see [Status & contributing](#status--contributing).
+**Status:** archived. It worked as a proof-of-concept until eufyMake removed the
+expiry lockout in firmware. Kept for reference, see
+[Status & contributing](#status--contributing).
 
 ## Disclaimer
 
@@ -166,21 +176,21 @@ docs/MANUAL-SETUP.md do it by hand if install.sh won't run
 
 ## Status & contributing
 
-This is a proof-of-concept. It works on my hardware and my network, and I'm
-publishing it so other people can use it as a starting point, not because it's a
-finished or supported product. Treat it as something to improve, not something
-that's already polished.
+This project is archived. eufyMake has shipped a firmware update that allows
+expired ink cartridges, which removes the reason this existed. If your printer
+is on current firmware, you don't need any of this.
 
-Issues and pull requests are welcome:
+It was a proof-of-concept that worked on my hardware and my network. I'm leaving
+it up as a record of what the check looked like and how the clock trick got
+around it, in case that's useful to anyone poking at similar devices.
+
+I'm not actively maintaining it. Issues and pull requests may still be opened,
+but expect slow or no replies. If you do send something, the useful kinds are:
 
 - bug reports, especially with the specific error, your distro, and your hardware
 - fixes and improvements to the scripts or docs
 - notes on other setups (different Pi models, WiFi adapters, non-Debian Linux)
 - new findings about how the printer behaves
-
-Fair warning: I maintain this on a best-effort basis, so replies and reviews may
-be slow, and I might not get to everything. If a PR sits for a while, that's the
-reason, not a no.
 
 One thing I'll ask: keep it in the same spirit as the rest of the repo. This is
 about your own device on your own network, framed as research. Please don't turn
